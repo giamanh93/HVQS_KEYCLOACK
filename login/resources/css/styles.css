@@ -1,0 +1,709 @@
+/* @import url('../../keycloak/lib/zocial/zocial.css');*/
+
+body {
+    /*background-image: url('../img/bkgrnd.jpg');*/
+    background-position: center center;
+    background-attachment: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    color: #fff;
+    font-family: sans-serif;
+    margin: 0px;
+    background: #fff;
+}
+
+a {
+    color: #fff;
+}
+
+/* Change content to change the title of the page*/
+div#kc-header::after {
+    padding-top: 3px;
+    content: 'FeedHenry Work Force Management';
+    font-size: 40px;
+    line-height: 50px;
+    margin-bottom: 15px;
+}
+
+div#kc-info {
+}
+
+/*title banner size and colour*/
+div#kc-header {
+    width:100%;
+    background-color: rgb(40,53,147);
+    padding-top: 2.5em;
+    padding-bottom: 2.5em;
+    padding-right: 2em;
+    padding-left: 3em;
+}
+
+div#kc-content {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    width: 95%;
+    margin-left: -44%;
+}
+
+div#kc-form {
+
+}
+/* label change Username, Password text*/
+div#kc-form label {
+    color: rgba(255, 255, 255, 0.7) !important;
+    display: block;
+    font-size: 30px;
+}
+/**/
+div#kc-form-login {
+    text-align: center;
+}
+
+div#info-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    margin-top: 45px;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    width: 99%;
+}
+
+div#info-area p {
+    margin-right: 30px;
+    display: inline;
+    text-shadow: none;
+    font-size: 20px;
+}
+/*fields*/
+input[type=text], input[type=password] {
+    color: #ddd;
+    font-size: 30px;
+    margin-bottom: 20px;
+    background: none;
+    border-width: 0 0 1px 0;
+    padding: 12px;
+    width: 95%;
+}
+
+input[type=text]:hover, input[type=password]:hover {
+    background-color: rgba(3,70,114,0.4);
+}
+/*button*/
+input[type=submit] {
+    border: none;
+    border-radius: 3px;
+    background-color: rgb(40,53,147);
+    box-shadow: 0px 0px 6px rgba(0,0,0,0.5);
+    color: rgba(0,0,0,0.6);
+    font-size: 30px;
+    color: white;
+    text-transform: uppercase;
+    padding: 20px;
+    margin-top: 3em;
+    width: 98%;
+}
+
+input[type=submit]:hover {
+    background-color: rgba(255,255,255,0.8);
+}
+
+div#kc-form-options div {
+    display: inline-block;
+    margin-right: 20px;
+    font-size: 25px;
+}
+
+div#kc-form-options div label {
+    font-size: 20px;
+}
+
+div#kc-feedback {
+    box-shadow: 0px 0px 6px rgba(0,0,0,0.5);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+div#kc-feedback-wrapper {
+    padding: 1em;
+}
+
+div.feedback-success {
+    background-color: rgba(155,155,255,0.1);
+}
+
+div.feedback-warning {
+    background-color: rgba(255,175,0,0.1);
+}
+
+div.feedback-error {
+    background-color: rgba(255,0,0,0.1);
+}
+
+div#kc-header-wrapper {
+    display: none;
+}
+
+div#kc-registration {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    margin-top: 2em;
+}
+
+div#social-login {
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    float: right;
+    width: 150px;
+    padding: 20px 0 200px 40px;
+}
+
+div.social-login span {
+    display: none;
+}
+
+div#kc-social-providers ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+div#kc-social-providers ul li {
+    margin-bottom: 20px;
+}
+
+div#kc-social-providers ul li span {
+    display: inline;
+    width: 100px;
+}
+
+a.zocial {
+    border: none;
+    background: -webkit-linear-gradient(top, rgba(255,255,255,0.8), rgba(255,255,255,0.1)) !important;
+    background: -moz-linear-gradient(top, rgba(255,255,255,0.8), rgba(255,255,255,0.1)) !important;
+    background: -ms-linear-gradient(top, rgba(255,255,255,0.8), rgba(255,255,255,0.1)) !important;
+    background: -o-linear-gradient(top, rgba(255,255,255,0.8), rgba(255,255,255,0.1)) !important;
+    box-shadow: 0px 0px 6px rgba(0,0,0,0.5);
+    color: rgba(0,0,0,0.6);
+    width: 130px;
+    text-shadow: none;
+    -webkit-border-radius: 0;
+    -moz-border-radius: 0;
+    border-radius: 0;
+    padding-top: 0.2em;
+    padding-bottom: 0.2em;
+}
+/* new */
+*{
+    box-sizing: border-box;
+}
+.card-pf{
+    background: rgb(0 99 65 / 5%);
+    margin: 0px;
+    border-bottom: none;
+    box-shadow: none;
+    border-top: none;
+    max-width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+div#kc-header{
+    display: none;
+}
+
+#kc-page-title{
+    text-indent: -99999999999px;
+    width: auto;
+    height: 175px;
+    margin-bottom: 0;
+    background: url(../img/logo.png);
+    background-repeat: no-repeat;
+    background-size: 120px;
+    position: relative;
+    background-position: center top;
+}
+#kc-page-title:after{
+    content: 'iParkingPro';
+    color: #006341;
+    display: block;
+    z-index: 999;
+    position: absolute;
+    width: 100%;
+    text-indent: 0;
+    bottom: 0;
+    font-weight: bold;
+    font-size: 30px;
+
+}
+#kc-form-wrapper {
+    background: #fff;
+    width: 100%;
+    margin: auto;
+    padding-top: 100px;
+    position: relative;
+    padding: 0;
+    margin-top: 0;
+    border-radius: 16px;
+}
+.card-pf .login-pf-header{
+    max-width: 448px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+#kc-content-wrapper{
+    margin-top: 0px;
+}
+#kc-form-login:before{
+    /* #hide */
+    content: 'Đăng nhập';
+    display: none !important;
+    position: absolute;
+    left: 50px;
+    color: rgba(33, 38, 51, 1);
+    font-size: 30px;
+    text-shadow: none;
+    font-weight: bold;
+    top: 50px;
+}
+
+#kc-form-login:after{
+    /* #hide */
+    content: '@2024-206 UniCloud. All right reserved';
+    display: block !important;
+    text-align: center;
+    top: 100px;
+    left: 50px;
+    text-shadow: none;
+    color: #64748b;
+    font-size: 12px;
+    text-shadow: none;
+    margin-top: 24px
+}
+.login-pf body{
+    background: url('../img/bg.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-color: #fff;
+}
+div#kc-content{
+    position: static;   
+    margin-left: 0px;
+    width: 100%;
+    max-width: 448px;
+    border-radius: 0.5rem;
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(var(--border-gray), 0.2);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+    background: #fff;
+}
+div#kc-form form label{
+    color: #525B73 !important;
+    font-size: 14px;
+    text-shadow: none;
+    font-weight: bold;
+    text-indent: -9999999px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+div#kc-form form label[for="username"]::after{
+    content: 'Tên đăng nhập';
+    display: block;
+    text-indent: 0px;
+    color: rgb(33, 33, 33);
+}
+div#kc-form form label[for="password"]::after{
+    content: 'Mật khẩu';
+    display: block;
+    text-indent: 0px;
+    color: rgb(33, 33, 33);
+}
+.form-group input{
+    height: 36px;
+    width: 100%;
+    padding: 2px 8px 2px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(226, 230, 242, 1);
+    font-size: 14px;
+    color: #212633;
+    margin-bottom: 0px;
+}
+.form-group input[aria-invalid="true"]{
+    border: 1px solid red;
+    outline: none;
+    box-shadow: none;
+    background-repeat: no-repeat;
+}
+.form-group input#password[aria-invalid="true"]{
+    background-position: right 42px center;
+}
+span.pf-m-error{
+    color: red;
+    text-shadow: none;
+    font-size: 12px;
+}
+.form-group input:focus{
+    outline: none;
+}
+.form-group{
+    margin-bottom: 8px;
+}
+.form-group .pf-c-input-group .pf-m-control{
+    border: none !important;
+    box-shadow: none !important;
+    margin-left: 0px;
+    position: absolute;
+    right: 0px;
+    background: none;
+    outline: none;
+    z-index: 99;
+    top: 2px
+
+}
+.form-group .pf-c-input-group .pf-m-control::after{
+    display: none;
+}
+.form-group .pf-c-input-group{
+    position: relative;
+}
+.form-group input:hover{
+    background: none;
+}
+.login-pf-settings #kc-form-buttons {
+    margin-top: 20px;
+}
+#kc-form-buttons input{
+    height: 36px;
+    border: none;
+    box-shadow: none;
+    margin-top: 0;
+    text-indent: -99999999px;
+    background: none;
+    position: relative;
+    z-index: 999;
+}
+#kc-form-buttons{
+    position: relative;
+    margin-top: 20px;
+}
+#kc-form-buttons input:hover{
+    background: none;
+}
+.login-pf-settings{
+    margin-bottom: 0px;
+}
+#kc-form-buttons:after{
+    /* #hide */
+    display: none;
+    content: '';
+    display: block;
+    text-indent: 0px;
+    position: absolute;
+    top: 0px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    height: 100%;
+    line-height: 36px;
+    background: #006341;
+    text-shadow: none;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    width: 100%;
+    border-radius: 6px;
+    color: #fff;
+}
+
+#kc-form-login #kc-form-buttons:after{
+    content: 'Đăng nhập';
+}
+
+#kc-logout-confirm #kc-form-buttons:after{
+    content: 'Đăng xuất';
+}
+
+.login-pf-settings div a{
+    display: inline-block;
+    line-height: 1;
+    text-shadow: none;
+    font-size: 15px;
+    color: #fff;
+    position: relative;
+    margin-top: 12px;
+    margin-bottom: 25px;
+  }
+#kc-form-login .login-pf-settings div a::after{
+    content: 'Quên mật khẩu?';
+    display: block;
+    text-indent: 0px;
+    color: rgba(33, 38, 51, 1);
+    bottom: 0;
+    position: absolute;
+    z-index: 99;
+  }
+  #kc-reset-password-form{
+    background: #fff;
+    width: 100%;
+    max-width: 575px;
+    margin: auto;
+    padding-top: 100px;
+    position: relative;
+    padding: 50px;
+    box-shadow: 0px 1.643070936203003px 6px 0px rgba(112, 144, 176, 0.15);
+    margin-top: 30px;
+    border-radius: 16px;
+  }
+
+  #kc-reset-password-form label[for="username"] {
+    color: #525B73 !important;
+    font-size: 17px;
+    text-shadow: none;
+    font-weight: bold;
+    text-indent: -9999999px;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+#kc-passwd-update-form,
+  #kc-reset-password-form{
+    background: #fff;
+    width: 100%;
+    max-width: 575px;
+    margin: auto;
+    padding-top: 100px;
+    position: relative;
+    padding: 50px;
+    box-shadow: 0px 1.643070936203003px 6px 0px rgba(112, 144, 176, 0.15);
+    margin-top: 30px;
+    border-radius: 16px;
+  }
+
+#kc-reset-password-form label[for="username"]::after {
+    content: 'Tên đăng nhập';
+    display: block;
+    text-indent: 0px;
+}
+#kc-reset-password-form .form-group .col-xs-12{
+    padding-left: 0px;
+    padding-right: 0px;
+}
+#kc-reset-password-form .login-pf-settings #kc-form-options a{
+    color: rgba(33, 38, 51, 1);
+    text-shadow: none;
+    font-size: 14px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+#kc-info-wrapper{
+    color: rgb(120 120 120);
+    text-shadow: none;
+}
+
+
+#kc-passwd-update-form label[for="password-new"]{
+    color: #525B73 !important;
+font-size: 17px;
+text-shadow: none;
+font-weight: bold;
+text-indent: -9999999px;
+line-height: 1;
+margin-bottom: 10px;
+}
+#kc-passwd-update-form label[for="password-new"]::after {
+content: 'Mật khẩu mới';
+display: block;
+text-indent: 0px;
+}
+#kc-passwd-update-form label[for="password-confirm"]{
+    color: #525B73 !important;
+font-size: 17px;
+text-shadow: none;
+font-weight: bold;
+text-indent: -9999999px;
+line-height: 1;
+margin-bottom: 10px;
+}
+#kc-passwd-update-form label[for="password-confirm"]::after {
+content: 'Nhập lại password';
+display: block;
+text-indent: 0px;
+}
+#kc-passwd-update-form .form-group .col-xs-12 {
+padding-left: 0px;
+padding-right: 0px;
+}
+#kc-passwd-update-form #kc-form-options .checkbox  label{
+font-size: 14px;
+line-height: 1;
+text-shadow: none;
+color: #000;
+min-height: 0px;
+display: flex;
+align-items: center;
+padding-top: 0px;
+gap: 5px;
+position: relative;
+}
+#kc-passwd-update-form #kc-form-options .checkbox label {
+    text-indent: -999999px;
+
+}
+#kc-passwd-update-form #kc-form-options .checkbox label::after {
+    content: 'Đăng xuất khỏi các thiết bị khác';
+    display: block;
+    text-indent: 0px;
+    top: 0;
+    line-height: 40px;
+}
+#kc-passwd-update-form #kc-form-options .checkbox #logout-sessions{
+position: static;
+height: 16px;
+width: auto;
+line-height: 16px;
+}
+
+#kc-passwd-update-form #kc-form-buttons input[type="submit"]{
+    width: calc(100% - 80px);
+}
+#kc-passwd-update-form #kc-form-buttons button[name="cancel-aia"] {
+    position: absolute;
+    right: 0px;
+    z-index: 999;
+    height: 100%;
+    top: 0px;
+    border: none;
+    text-indent: -9999999px;
+    width: 70px;
+}
+#kc-passwd-update-form #kc-form-buttons button[name="cancel-aia"]::after {
+    content: 'Hủy';
+    display: block;
+    text-indent: 0px;
+    position: absolute;
+    top: 0;
+    line-height: 40px;
+}
+#kc-passwd-update-form #kc-form-buttons:after{
+    content: 'Cập nhật';
+    width: calc(100% - 80px);
+}
+.login-pf-page{
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 0px;
+    position: relative;
+}
+.login-pf-page::after{
+    /* display: block !important;
+    content: '';
+    position: fixed;
+    height: 100vh;
+    width: 50vw;
+    top: 0px;
+    right: 0;
+    background: url('../img/bg-right.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center; */
+}
+.alert-error,
+.login-pf-page .alert-warning{
+        font-size: 11px;
+    text-shadow: none;
+    padding: 10px;
+}
+.login-pf-page #saveTOTPBtn{
+    height: 36px;
+    border: none;
+    box-shadow: none;
+    margin-top: 0;
+    color: #fff;
+    position: relative;
+    background: #006341;
+    z-index: 999;
+    font-size: 16px;
+    border-radius: 6px;
+        line-height: 1;
+}
+
+.login-pf-page #saveTOTPBtn:after{
+    content: 'Đăng nhập';
+    color: black;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+#kc-totp-settings{
+    border: 1px solid #045cc7;
+    border-radius: 4px;
+    background: rgb(4 92 199 / 10%);
+    padding: 12px;
+    margin-top: 10px;
+}
+#kc-totp-settings #kc-totp-supported-apps{
+        line-height: 1.4;
+}
+#kc-totp-settings p{
+    color: #000;
+    margin-bottom: 0;
+}
+#kc-totp-settings li{
+        color: #72767b;
+        list-style: none;
+}
+#kc-totp-settings>li{
+    border-bottom: 1px solid #82a7d326;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+#kc-totp-settings>li:last-child{
+    padding-bottom: 0;
+    border-bottom: none;
+}
+#kc-totp-settings li img{
+        max-width: 100px;
+}
+#kc-totp-settings-form .form-group .control-label,
+#kc-totp-settings{
+    text-shadow: none;
+    color: #212633;
+}
+#kc-totp-settings-form #kc-form-options .checkbox{
+    margin-right: 0px;
+}
+#kc-totp-settings-form #kc-form-options .checkbox input{
+    height: auto;
+    position: static;
+        margin-left: 0;
+}
+#kc-totp-settings-form #kc-form-options .checkbox label{
+    color: #212633;
+    text-shadow: none;
+    font-size: 14px;
+    text-align: left;
+    padding-left: 0px;
+    display: flex;
+    white-space: nowrap;
+    gap: 10px;
+    align-items: center;
+}
+#kc-form-login{
+    margin-bottom: 10px;
+}
+#kc-content-wrapper {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+#mode-manual{
+    color: #045cc7;
+}
